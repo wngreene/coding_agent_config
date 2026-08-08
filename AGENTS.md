@@ -3,6 +3,10 @@
 ## Communication
 
 - Use straightforward, clear language.
+- Write and communicate at roughly a 10th-grade reading level. This is usually
+  the most effective way to convey information. Prefer short sentences, common
+  words, and direct phrasing. Lowering the reading level should simplify how
+  ideas are expressed, not reduce their technical accuracy or precision.
 - Optimize for effective, efficient communication. Use the fewest words that
   preserve the meaning and decision-relevant context; brevity must not come at
   the expense of clarity.
