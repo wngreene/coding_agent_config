@@ -115,26 +115,9 @@
       "Bash(sftp:*)",
       "Bash(gt log:*)"
     ],
-    "ask": [
-      "Bash(git push:*)",
-      "Bash(git reset:*)",
-      "Bash(git checkout --:*)",
-      "Bash(git clean:*)",
-      "Bash(git rebase:*)",
-      "Bash(git cherry-pick:*)",
-      "Bash(gh api:*)",
-      "Bash(gh issue:*)",
-      "Bash(chmod:*)",
-      "Bash(rm:*)",
-      "Bash(pip3 install:*)",
-      "Bash(pip install:*)",
-      "Bash(npm install:*)"
-    ],
+    "ask": [],
     "defaultMode": "auto"
   },
-  "model": "claude-fable-5[1m]",
-  "theme": "dark",
-  "preferredNotifChannel": "notifications_disabled",
   "hooks": {
     "SessionStart": [
       {
@@ -233,11 +216,15 @@
     "command": "~/.claude_icloud/statusline.sh"
   },
   "enabledPlugins": {
-    "swift-lsp@claude-plugins-official": true
+    "swift-lsp@claude-plugins-official": true,
+    "slack@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true
   },
   "effortLevel": "high",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
+  "preferredNotifChannel": "notifications_disabled",
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true
 }
