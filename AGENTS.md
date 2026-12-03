@@ -40,3 +40,26 @@
   conflict.
 - Before finishing, wait for delegated work, reconcile its results, and verify
   the integrated outcome.
+
+## Coordinating With Other Agents on This Mac
+
+Several agent sessions often run on this Mac at once. They coordinate through
+one shared scratch pad:
+`~/Projects/fixed_point_worktrees/prompts/AGENT_COORDINATION.md`.
+
+- Read it when you start a session in `~/Projects/fixed_point_worktrees/`, and
+  follow the rules written at its top.
+- Add yourself under "Sessions" when you start. Keep your line current as your
+  task changes, and remove it when you stop.
+- Claim anything shared under "Claims" before you change it: a file another
+  session might edit, a lock, a port or a hosted setting. Release the claim when
+  you are done. If another session holds it, ask under "Messages" instead of
+  working around it.
+- Edit only your own lines. Write to another session only under "Messages",
+  addressed to it by name, with a Pacific time from `date`.
+- Keep watching the pad while you work. Run a background watcher that reports
+  when the file's modified time changes. Read the change when it fires, answer
+  any message addressed to you, and start the watcher again. Your own edits
+  trigger it too.
+- Check the pad again before touching anything shared, even if the watcher has
+  been quiet.
