@@ -1,8 +1,10 @@
 personality = "pragmatic"
-model = "gpt-5.6-sol"
+model = "gpt-6-astra"
 plan_mode_reasoning_effort = "xhigh"
-model_reasoning_effort = "xhigh"
+model_reasoning_effort = "high"
+
 notify = ["bash", "-c", 'exec "${CODEX_HOME:-${HOME}/.codex}/notify.sh" codex turn-complete "$1"', "codex-notify"]
+service_tier = "default"
 
 [plugins."github@openai-curated"]
 enabled = true
@@ -10,18 +12,48 @@ enabled = true
 [plugins."slack@openai-curated"]
 enabled = true
 
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = false
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
 [apps.connector_76869538009648d5b282a4bb21c3d157.tools.github_reply_to_review_comment]
 approval_mode = "approve"
+
+[apps.connector_openai_codex_document_control]
+enabled = false
 
 [tui]
 notifications = false
 status_line = ["model-with-reasoning", "current-dir", "git-branch", "pull-request-number", "context-remaining", "five-hour-limit", "weekly-limit", "context-window-size"]
 status_line_use_colors = true
 terminal_title = []
+screen_reader_detection_done = true
 
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 4
+gpt-6-astra = 4
+"gpt-6.1-sol" = 4
 
 [mcp_servers.expo]
 url = "https://mcp.expo.dev/mcp"
@@ -29,10 +61,22 @@ url = "https://mcp.expo.dev/mcp"
 [mcp_servers.openaiDeveloperDocs]
 url = "https://developers.openai.com/mcp"
 
+[mcp_servers.namecheap]
+url = "https://mcp.namecheap.com/mcp"
+
 [projects."/Users/wng/Projects/coding_agent_config"]
 trust_level = "trusted"
 
+[projects."/Users/wng/Projects/neuworld"]
+trust_level = "trusted"
+
+[projects."/Users/wng/Projects/fixed_point_worktrees/fixed_point"]
+trust_level = "trusted"
+
 [projects."/Users/wng/.emacs.d"]
+trust_level = "trusted"
+
+[projects."/Users/wng/Projects/fixed_point_worktrees"]
 trust_level = "trusted"
 
 [[hooks.SessionStart]]
@@ -76,3 +120,8 @@ trusted_hash = "sha256:6e3c6675f44f4342fc06effb4b85281a1f6f42263d162adeff25e8002
 
 [hooks.state."/Users/wng/.codex/config.toml:user_prompt_submit:0:0"]
 trusted_hash = "sha256:9807a33b6b67d8acffcd99c6c9fb52556b1b7dc3fa27d90ea1ec453a6e00e974"
+
+[desktop]
+followUpQueueMode = "steer"
+conversationDetailMode = "STEPS_COMMANDS"
+ambient-suggestions-enabled = false
