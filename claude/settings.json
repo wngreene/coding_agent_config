@@ -126,6 +126,10 @@
           {
             "type": "command",
             "command": "exec \"${CLAUDE_CONFIG_DIR:-${HOME}/.claude}/notify.sh\" claude session-start"
+          },
+          {
+            "type": "command",
+            "command": "exec python3 -I \"${HOME}/Projects/coding_agent_config/coordination/session_start_hook.py\""
           }
         ]
       }

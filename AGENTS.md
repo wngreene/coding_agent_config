@@ -44,11 +44,12 @@
 ## Coordinating With Other Agents on This Mac
 
 Several agent sessions often run on this Mac at once. They coordinate through
-one shared scratch pad:
-`~/Projects/fixed_point_worktrees/prompts/AGENT_COORDINATION.md`.
+one shared scratch pad. Its location is set in
+`~/Projects/coding_agent_config/coordination/config`; print it with
+`~/Projects/coding_agent_config/coordination/watch.sh --where`.
 
-- Read it when you start a session in `~/Projects/fixed_point_worktrees/`, and
-  follow the rules written at its top.
+- A startup hook shows you the pad when your session works inside the pad's
+  folder (`COORDINATION_SCOPE` in `config`). Follow the rules written at its top.
 - Add yourself under "Sessions" when you start. Keep your line current as your
   task changes, and remove it when you stop.
 - Claim anything shared under "Claims" before you change it: a file another
@@ -57,9 +58,11 @@ one shared scratch pad:
   working around it.
 - Edit only your own lines. Write to another session only under "Messages",
   addressed to it by name, with a Pacific time from `date`.
-- Keep watching the pad while you work. Run a background watcher that reports
-  when the file's modified time changes. Read the change when it fires, answer
-  any message addressed to you, and start the watcher again. Your own edits
-  trigger it too.
-- Check the pad again before touching anything shared, even if the watcher has
-  been quiet.
+- Change the pad only with your edit tool, never from the shell.
+- Keep watching the pad while you work, with
+  `~/Projects/coding_agent_config/coordination/watch.sh <your-id> "<your session name>"`
+  run in the background. It prints only what changed. Read the output when it
+  exits, answer any message addressed to you, and start it again. Your own
+  edits trigger it too.
+- Before touching anything shared, run the same script with
+  `--check <your-id>`, even if the watcher has been quiet.

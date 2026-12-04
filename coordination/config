@@ -1,0 +1,8 @@
+# Where the scratch pad lives. Edit these lines to rename or move it.
+# ~ and $HOME are expanded. COORDINATION_FILE and COORDINATION_SCOPE in the environment override them.
+
+# The scratch pad itself.
+COORDINATION_FILE=~/Projects/coding_agent_config/coordination/SCRATCH_PAD.md
+
+# Sessions working anywhere inside this folder get the scratch pad at startup.
+COORDINATION_SCOPE=~/Projects/fixed_point_worktrees

@@ -86,6 +86,11 @@ type = "command"
 command = 'exec "${CODEX_HOME:-${HOME}/.codex}/notify.sh" codex session-start'
 timeout = 2
 
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = 'exec python3 -I "${HOME}/Projects/coding_agent_config/coordination/session_start_hook.py"'
+timeout = 5
+
 [[hooks.UserPromptSubmit]]
 
 [[hooks.UserPromptSubmit.hooks]]
