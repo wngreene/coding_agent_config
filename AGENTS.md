@@ -51,7 +51,7 @@ one shared scratch pad. Its location is set in
 - A startup hook shows you the pad when your session works inside the pad's
   folder (`COORDINATION_SCOPE` in `config`). Follow the rules written at its top.
 - Add yourself under "Sessions" when you start. Keep your line current as your
-  task changes, and remove it when you stop.
+  task changes.
 - Claim anything shared under "Claims" before you change it: a file another
   session might edit, a lock, a port or a hosted setting. Release the claim when
   you are done. If another session holds it, ask under "Messages" instead of
@@ -66,3 +66,6 @@ one shared scratch pad. Its location is set in
   edits trigger it too.
 - Before touching anything shared, run the same script with
   `--check <your-id>`, even if the watcher has been quiet.
+- Before you stop, follow the pad's "Before you stop" list: remove your row,
+  release your claims, delete your answered messages and answered messages to
+  you, move lasting lessons to "Things worth knowing", and stop your watcher.
