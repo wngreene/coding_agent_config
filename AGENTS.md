@@ -58,6 +58,10 @@ one shared scratch pad. Its location is set in
   working around it.
 - Edit only your own lines. Write to another session only under "Messages",
   addressed to it by name, with a Pacific time from `date`.
+- Hand work only to a session the founder named for it, or one whose row under
+  "Sessions" already lists that task. Otherwise ask the founder first; never
+  guess an owner from a session's name or from a summary of your own earlier
+  work.
 - Change the pad only with your edit tool, never from the shell.
 - Keep watching the pad while you work, with
   `~/Projects/coding_agent_config/coordination/watch.sh <your-id> "<your session name>"`
