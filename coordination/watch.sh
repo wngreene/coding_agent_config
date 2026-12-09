@@ -13,6 +13,14 @@
 #
 # Claude: run it in the background; you are told when it exits. Read the
 # output, then start it again. Codex: use --check before touching anything shared.
+#
+# A waiting watcher belongs to the Claude or Codex session above it in the
+# process tree and exits (status 3) as soon as that session is gone, so a
+# closed session leaves nothing running. Started with no such session above it
+# (for example from a detached loop of your own), it refuses with status 3.
+# Never wrap it in a loop that keeps running on its own; a loop must stop on
+# status 3. COORDINATION_OWNER_PID names the owning process when the session
+# runs under another name.
 
 set -uo pipefail
 
@@ -50,6 +58,33 @@ if [[ ! -f "${pad}" ]]; then
   exit 1
 fi
 
+# Print the process number of the nearest Claude or Codex process above this
+# script, or nothing when there is none.
+find_owner() {
+  local pid="${PPID}" name
+  while [[ -n "${pid}" && "${pid}" -gt 1 ]]; do
+    name="$(ps -o args= -p "${pid}" 2>/dev/null | awk '{print $1}')"
+    name="${name##*/}"
+    if [[ "${name}" == "claude" || "${name}" == "codex" ]]; then
+      echo "${pid}"
+      return
+    fi
+    pid="$(ps -o ppid= -p "${pid}" 2>/dev/null | tr -d ' ')"
+  done
+}
+
+owner=""
+if [[ "${check_only}" -eq 0 ]]; then
+  owner="${COORDINATION_OWNER_PID:-$(find_owner)}"
+  if [[ -z "${owner}" ]]; then
+    echo "No Claude or Codex session above this watcher, so it would outlive any session." >&2
+    echo "Start it from your session, or set COORDINATION_OWNER_PID to your session's process." >&2
+    # Wait first so a loop that ignores this status cannot spin.
+    sleep "${interval}"
+    exit 3
+  fi
+fi
+
 mkdir -p "${snap_dir}"
 snap="${snap_dir}/${id}.md"
 
@@ -63,6 +98,10 @@ fi
 
 if [[ "${check_only}" -eq 0 ]]; then
   while cmp -s "${pad}" "${snap}"; do
+    if ! kill -0 "${owner}" 2>/dev/null; then
+      echo "The session that started this watcher (process ${owner}) has ended; stopping." >&2
+      exit 3
+    fi
     sleep "${interval}"
   done
 elif cmp -s "${pad}" "${snap}"; then
